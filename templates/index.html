@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSME Health Guardian</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="upload-container fade-in">
+    <div class="upload-box slide-up">
+        <h1 class="dashboard-title mb-3">MSME Health Guardian 🛡️</h1>
+        <p class="text-muted">Upload a CSV file with company data to generate AI-powered risk predictions.</p>
+        
+        <form method="post" enctype="multipart/form-data" class="mt-4">
+            <input type="file" name="file" id="file" class="file-input" onchange="updateFileName(this)" required hidden>
+            <label for="file" class="file-label btn btn-outline-primary w-100 mb-3" id="file-label">
+                📂 Choose a CSV File
+            </label>
+            <button type="submit" class="btn btn-primary w-100"> Generate Predictions</button>
+        </form>
+
+        {% if error %}
+            <div class="alert alert-danger mt-3">{{ error }}</div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function updateFileName(input) {
+        const fileName = input.files[0] ? input.files[0].name : "📂 Choose a CSV File";
+        document.getElementById('file-label').textContent = fileName;
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company {{ company_id }} - Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container my-4">
+    <h2 class="dashboard-title text-center mb-4"> COMPANY {{ company_id }} - Detailed Analysis</h2>
+
+    <canvas id="companyChart" height="120"></canvas>
+
+    <div class="text-center mt-4">
+        <a href="#" onclick="window.close()" class="btn btn-outline-secondary">Close Tab</a>
+    </div>
+</div>
+
+<script>
+    const chartData = {{ chart_data|tojson }};
+    const ctx = document.getElementById('companyChart').getContext('2d');
+    
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: chartData.month,
+            datasets: [
+                { label: 'Electricity (kWh)', data: chartData.electricity, borderColor: '#0d6efd', fill: false, tension: 0.3 },
+                { label: 'GST Filing Amount', data: chartData.gst, borderColor: '#198754', fill: false, tension: 0.3 },
+                { label: 'Sentiment Score', data: chartData.sentiment, borderColor: '#fd7e14', fill: false, tension: 0.3 },
+                { label: 'Supply Chain Risk', data: chartData.supply_risk, borderColor: '#dc3545', fill: false, tension: 0.3 }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom' } },
+            scales: {
+                x: { title: { display: true, text: 'Month' } },
+                y: { title: { display: true, text: 'Value' } }
+            }
+        }
+    });
+</script>
+</body>
+</html>
